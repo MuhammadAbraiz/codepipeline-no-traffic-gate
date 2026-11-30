@@ -1,0 +1,343 @@
+{
+ "cases": {
+  "breaching": {
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "ALARM",
+     "seconds": 1,
+     "status": "Failed"
+    },
+    "same_code_as_before": false,
+    "status": "Failed",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "ALARM",
+     "seconds": 2,
+     "status": "Failed"
+    },
+    "same_code_as_before": false,
+    "status": "Failed",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  },
+  "check": {
+   "final_call_failed": false,
+   "first": {
+    "calls_in_log": 1,
+    "rollback": null,
+    "rule": {
+     "said": "",
+     "seconds": 32,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 3,
+    "rollback": {
+     "rule": {
+      "said": "",
+      "seconds": 32,
+      "status": "Succeeded"
+     },
+     "status": "Succeeded"
+    },
+    "rule": {
+     "said": "bad response",
+     "seconds": 32,
+     "status": "Failed"
+    },
+    "same_code_as_before": true,
+    "status": "Failed",
+    "version": [
+     2,
+     4
+    ]
+   },
+   "second_code": "broken"
+  },
+  "checkcrash": {
+   "final_call_failed": false,
+   "first": {
+    "calls_in_log": 1,
+    "rollback": null,
+    "rule": {
+     "said": "",
+     "seconds": 32,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 1,
+    "rollback": {
+     "rule": {
+      "said": "no reply from the check",
+      "seconds": 1230,
+      "status": "Failed"
+     },
+     "status": "Failed"
+    },
+    "rule": {
+     "said": "no reply from the check",
+     "seconds": 1201,
+     "status": "Failed"
+    },
+    "same_code_as_before": true,
+    "status": "Failed",
+    "version": [
+     2,
+     4
+    ]
+   },
+   "second_code": "good"
+  },
+  "ignore": {
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 62,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 63,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  },
+  "missing": {
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 62,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 62,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  },
+  "notbreaching": {
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "OK",
+     "seconds": 62,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "OK",
+     "seconds": 63,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  },
+  "states": {
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 2,
+     "status": "Failed"
+    },
+    "same_code_as_before": false,
+    "status": "Failed",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 1,
+     "status": "Failed"
+    },
+    "same_code_as_before": false,
+    "status": "Failed",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  },
+  "traffic": {
+   "final_call_failed": false,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 246,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 5,
+    "rollback": {
+     "rule": {
+      "said": "ALARM",
+      "seconds": 1,
+      "status": "Failed"
+     },
+     "status": "Failed"
+    },
+    "rule": {
+     "said": "ALARM",
+     "seconds": 62,
+     "status": "Failed"
+    },
+    "same_code_as_before": true,
+    "status": "Failed",
+    "version": [
+     2,
+     4
+    ]
+   },
+   "second_code": "broken"
+  },
+  "warm": {
+   "alarm_before_second": "OK",
+   "final_call_failed": true,
+   "first": {
+    "calls_in_log": 0,
+    "rollback": null,
+    "rule": {
+     "said": "INSUFFICIENT_DATA",
+     "seconds": 62,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     1,
+     2
+    ]
+   },
+   "second": {
+    "calls_in_log": 3,
+    "rollback": null,
+    "rule": {
+     "said": "OK",
+     "seconds": 63,
+     "status": "Succeeded"
+    },
+    "same_code_as_before": false,
+    "status": "Succeeded",
+    "version": [
+     2,
+     3
+    ]
+   },
+   "second_code": "broken"
+  }
+ },
+ "code": {
+  "app/broken/index.py": "22e1a3a30218005e2b5fbf844b0e54c37412008f36b3e1f8e6942c336b434604",
+  "app/good/index.py": "5dae39f092253a5f3fa78f46455fce4adf08263847ef9af258d63c557315f52a",
+  "gate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gate/aws.py": "9e68f336a5eaa1b56cbf6b61d9554fd7344d3df77099aa493568701da839f7d6",
+  "gate/cleanup.py": "fc8680f2b9d00f2ae85510de208372ba003a3cf99647c675ba46ee03fbf869b1",
+  "gate/full.py": "f89c2f3815634e04593346d90fbf547b8eb8eb6b2992c6b9aaecee1d29c06661",
+  "gate/full_template.py": "f8860968ee872ed3b5e00fd3980940d61a7f28e341bf6fca2ce0a1483ce1124b",
+  "gate/trial.py": "3d95fd89ed539067ce99732d8d4cfb6b925dfb8c1aff28fed427d64b035617af",
+  "infra/template.yaml": "6015fa80d34cc3a8958f70f4554411f600b189919fdfc36e2d06c65f37967a20"
+ }
+}
