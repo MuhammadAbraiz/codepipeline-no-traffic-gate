@@ -25,9 +25,10 @@ def test_saved_runs_match_and_timing_may_differ():
 
 @pytest.mark.parametrize("edit,text", [
     (lambda r: r["cases"].pop("check"), "missing cases"),
+    (lambda r: r["cases"]["warm"].update(alarm_before_second="INSUFFICIENT_DATA"), "wasn't OK"),
     (lambda r: r["code"].update(x="1"), "different code"),
     (lambda r: r["cases"]["check"]["second"]["rollback"].update(status="Failed"), "different results"),
-], ids=["missing case", "other code", "other result"])
+], ids=["missing case", "warm alarm not OK", "other code", "other result"])
 def test_bad_sets_are_refused(edit, text):
     with pytest.raises(ValueError, match=text):
         check(changed(edit))

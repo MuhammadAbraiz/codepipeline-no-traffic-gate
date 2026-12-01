@@ -69,6 +69,8 @@ def extract(folder):
                "second_code": second, "final_call_failed": load(folder, f"{case}-final-live-call")["function_error"] is not None}
         if case == "warm":
             row["alarm_before_second"] = load(folder, "warm-alarm-before-broken")[0]["StateValue"]
+            if row["alarm_before_second"] != "OK":
+                raise ValueError("warm: the alarm wasn't OK before the broken release")
         out["cases"][case] = row
     return out
 

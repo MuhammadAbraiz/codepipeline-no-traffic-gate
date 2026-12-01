@@ -99,6 +99,20 @@ def set_check_mode(c, name, case, mode):
     c["lambda"].get_waiter("function_updated_v2").wait(FunctionName=fn)
 
 
+def wait_for_ok(c, app, raw, timeout=420):
+    """The warm case only means something if the alarm was OK first. Save what was seen, and stop if it never got there."""
+    end = time.monotonic() + timeout
+    while True:
+        alarms = c["cloudwatch"].describe_alarms(AlarmNames=[app])["MetricAlarms"]
+        if alarms and alarms[0]["StateValue"] == "OK":
+            trial.save(raw, "warm-alarm-before-broken", alarms)
+            return
+        if time.monotonic() >= end:
+            trial.save(raw, "warm-alarm-NOT-OK", alarms)
+            raise RuntimeError("the warm alarm never reached OK, so the broken release was not started")
+        time.sleep(10)
+
+
 def run_case(c, name, case, raw):
     app = f"{name}-{case}"
     trial.save(raw, f"{case}-first-automatic-run", trial.wait_until_idle(c, app))
@@ -107,12 +121,7 @@ def run_case(c, name, case, raw):
         # Give the alarm real data first, so it isn't a new alarm with no history.
         for _ in range(3):
             call_live(c, app)
-        end = time.monotonic() + 420
-        while time.monotonic() < end:
-            if c["cloudwatch"].describe_alarms(AlarmNames=[app])["MetricAlarms"][0]["StateValue"] == "OK":
-                break
-            time.sleep(10)
-        trial.save(raw, "warm-alarm-before-broken", c["cloudwatch"].describe_alarms(AlarmNames=[app])["MetricAlarms"])
+        wait_for_ok(c, app, raw)
     if case == "checkcrash":
         set_check_mode(c, name, case, "crash")
     if case == "checkcrash":

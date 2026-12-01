@@ -21,6 +21,14 @@ AWS's docs already say that OK and INSUFFICIENT_DATA pass On Success alarm condi
 
 In `breaching` and `states`, the good release failed too. That may be why there was no rollback, but my tests don't prove it.
 
+**Code used for the results:** commit `bc84dfe`. The hashes in `results/public/` match its `gate/`, `app/` and `infra/` files. v1.0.0 makes the
+`warm` case stricter. If the alarm never reaches `OK`, the script saves its state and stops that case before the broken release. The summary
+also rejects any run where the alarm wasn't `OK`. In the three saved runs it was `OK`, so the results don't change. **I've tested the new check
+offline, but not on AWS.**
+
+For the setups without calls, "no calls" means the log had no Lambda `START` lines when the script read it after the release finished. The
+final call saves the version that ran and any `FunctionError`. It doesn't check the app's response.
+
 An earlier full run used older test code and saved 8 of the 9 cases. They agree with these results, but that run isn't included here.
 
 ## Check the results offline

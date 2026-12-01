@@ -30,6 +30,8 @@ def check(runs):
     for r in runs:
         if set(r["cases"]) != set(CASES):
             raise ValueError("a run is missing cases")
+        if r["cases"]["warm"].get("alarm_before_second") != "OK":
+            raise ValueError("warm: the alarm wasn't OK before the broken release")
         if r["code"] != runs[0]["code"]:
             raise ValueError("the runs used different code")
         if without_seconds(r["cases"]) != without_seconds(runs[0]["cases"]):
