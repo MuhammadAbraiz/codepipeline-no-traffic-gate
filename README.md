@@ -1,9 +1,9 @@
 # CodePipeline release checks with no traffic
 
-Can a broken Lambda release pass a CodePipeline On Success check because nobody called it? This project tests nine setups on real AWS (us-west-2):
-seven alarm setups and two that use a Lambda check.
+I wanted to know if a broken Lambda release can pass a CodePipeline On Success check because nobody called it. I tested nine setups on real AWS
+(us-west-2): seven alarm setups and two that use a Lambda check.
 
-AWS's docs already say that OK and INSUFFICIENT_DATA pass On Success alarm conditions. The tests confirm that, then compare possible fixes.
+AWS's docs already say that OK and INSUFFICIENT_DATA pass On Success alarm conditions. My tests confirm that, then compare possible fixes.
 
 ## Results (3 runs, same code, same results apart from timing)
 
@@ -19,7 +19,7 @@ AWS's docs already say that OK and INSUFFICIENT_DATA pass On Success alarm condi
 `checkcrash` ships the same good code twice. The second time, the check crashes before it reports a result. The release and the rollback each wait about
 20 minutes, and both show Failed. The good code still works. Both releases have the same code, so the hash doesn't show which one is live.
 
-In `breaching` and `states`, the good release failed too. That may be why there was no rollback, but the tests don't prove it.
+In `breaching` and `states`, the good release failed too. That may be why there was no rollback, but my tests don't prove it.
 
 An earlier full run used older test code and saved 8 of the 9 cases. They agree with these results, but that run isn't included here.
 
@@ -52,7 +52,14 @@ export EXPECTED_ACCOUNT_ID=your-12-digit-account-id RUN_ID=$(openssl rand -hex 6
 .venv/bin/python -m report.extract results/raw/my-run my-run.json
 ```
 
-Use a new `RUN_ID` and run name each time. `checkcrash` adds about 40 minutes of waiting. Each run deletes its own stack and log groups, then checks for
+Use a new `RUN_ID` and run name each time. `checkcrash` adds about 40 minutes of waiting, and my full runs took 44 to 45 minutes each.
+
+## Cost and cleanup
+
+The offline checks don't use AWS. For a full AWS run, I estimated up to about $0.30 for CodePipeline, plus small costs for the other services.
+**That's an estimate. I haven't checked the bill**, so check current prices first.
+
+Each run deletes its own stack and log groups, then checks for
 leftovers. **If it's killed or prints `CLEANUP PROBLEM`, keep the same `RUN_ID`** and run `.venv/bin/python -m gate.cleanup down`, then
 `.venv/bin/python -m gate.cleanup leftovers`. If a run is killed and you've lost the ID, it's in `results/raw/my-run/run-id.txt`.
 
@@ -60,6 +67,8 @@ leftovers. **If it's killed or prints `CLEANUP PROBLEM`, keep the same `RUN_ID`*
 
 ## Limits
 
-One Region, one day, one `Errors` alarm, and Lambda's `AllAtOnce` deploy. The check makes one request. The bill hasn't been checked.
+I tested one Region on one day, with one `Errors` alarm and Lambda's `AllAtOnce` deploy. My check makes one request.
 
-MIT licence.
+## Licence
+
+[MIT](LICENSE), Abraiz Bashir.
